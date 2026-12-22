@@ -1,0 +1,14 @@
+{
+  "name": "auth",
+  "private": true,
+  "scripts": {
+    "install-all": "npm --prefix server install && npm --prefix client install",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "create-admin": "npm --prefix server run create-admin --",
+    "new-module": "node server/scripts/new-module.js",
+    "new-page": "node client/scripts/new-page.js",
+    "rename-role": "npm --prefix server run rename-role --"
+  }
+}
