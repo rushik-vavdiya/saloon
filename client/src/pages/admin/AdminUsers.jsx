@@ -7,11 +7,14 @@ import Avatar from "../../components/Avatar.jsx";
 import Spinner from "../../components/Spinner.jsx";
 import { ROLES, ROLE_LIST, roleLabel } from "../../config/roles.js";
 import { getErrorMessage } from "../../utils/errors.js";
+import { Link } from "react-router-dom";
+import { PageHeader } from "../../components/admin/ui.jsx";
+import { formatPrice } from "../../utils/format.js";
 
 const stats = [
   { key: "total", label: "Accounts" },
-  { key: "users", label: `${roleLabel(ROLES.USER)}s` },
-  { key: "providers", label: `${roleLabel(ROLES.PROVIDER)}s` },
+  { key: "customers", label: `${roleLabel(ROLES.CUSTOMER)}s` },
+  { key: "owners", label: `${roleLabel(ROLES.OWNER)}s` },
   { key: "verified", label: "Verified" },
   { key: "blocked", label: "Blocked" },
 ];
@@ -75,26 +78,22 @@ export default function AdminUsers() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-5 pt-12 pb-20 sm:px-8">
-      <header>
-        <p className="text-sm text-stone-500">Admin</p>
-        <h1 className="mt-1 font-display text-5xl tracking-tight text-stone-900">Users</h1>
-        <p className="mt-3 max-w-lg text-sm text-stone-500">
-          Every account in one list. Changing a role or blocking someone logs them out of every device.
-        </p>
-      </header>
+    <div>
+      <PageHeader
+        title="Customers"
+        description="Every account in one list. Changing a role or blocking someone logs them out of every device."
+      />
 
-      {/* Numbers in one quiet strip instead of colourful cards */}
-      <dl className="mt-10 grid grid-cols-3 divide-stone-200 border-y border-stone-200 sm:grid-cols-5 sm:divide-x">
+      <dl className="grid grid-cols-3 divide-stone-200 rounded-xl border border-stone-200 bg-white sm:grid-cols-5 sm:divide-x">
         {stats.map(({ key, label }) => (
-          <div key={key} className="py-4 sm:px-5 sm:first:pl-0">
+          <div key={key} className="px-5 py-4">
             <dt className="text-xs text-stone-500">{label}</dt>
             <dd className="mt-1 text-2xl font-medium text-stone-900 tabular-nums">{counts?.[key] ?? "—"}</dd>
           </div>
         ))}
       </dl>
 
-      <div className="mt-10 overflow-hidden rounded-lg border border-stone-200 bg-white">
+      <div className="mt-6 overflow-hidden rounded-xl border border-stone-200 bg-white">
         {/* Filters */}
         <div className="flex flex-col gap-2 border-b border-stone-200 p-3 sm:flex-row">
           <div className="relative flex-1">
@@ -128,6 +127,7 @@ export default function AdminUsers() {
               <tr className="border-b border-stone-100">
                 <th className="px-4 py-2.5 font-normal">Name</th>
                 <th className="px-4 py-2.5 font-normal">Phone</th>
+                <th className="px-4 py-2.5 font-normal">Bookings</th>
                 <th className="px-4 py-2.5 font-normal">Role</th>
                 <th className="px-4 py-2.5 font-normal">Status</th>
                 <th className="px-4 py-2.5 font-normal">Joined</th>
@@ -137,13 +137,13 @@ export default function AdminUsers() {
             <tbody className={`divide-y divide-stone-100 transition-opacity ${loading && result ? "opacity-60" : ""}`}>
               {loading && !result ? (
                 <tr>
-                  <td colSpan={6} className="py-14 text-center text-stone-400">
+                  <td colSpan={7} className="py-14 text-center text-stone-400">
                     <Spinner />
                   </td>
                 </tr>
               ) : result?.users.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-14 text-center text-stone-500">
+                  <td colSpan={7} className="py-14 text-center text-stone-500">
                     No one matches these filters.
                   </td>
                 </tr>
@@ -167,6 +167,11 @@ export default function AdminUsers() {
                         </div>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap text-stone-600 tabular-nums">{u.phone}</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-stone-600">
+                        <Link to={`/admin/bookings?customer=${u.id}&name=${encodeURIComponent(u.name)}`} className="underline decoration-stone-300 underline-offset-4 hover:text-stone-900">
+                          {u.bookings} · {formatPrice(u.spent)}
+                        </Link>
+                      </td>
                       <td className="px-4 py-3">
                         <select
                           value={u.role}

@@ -2,6 +2,7 @@ import { ApiError } from "../../utils/ApiError.js";
 import { User } from "../user/user.model.js";
 import { ROLES, ROLE_LIST } from "../../config/roles.js";
 import { Session } from "../auth/session.model.js";
+import { Booking } from "../booking/booking.model.js";
 
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -15,9 +16,8 @@ export const getStats = async () => {
   const roles = Object.fromEntries(byRole.map((r) => [r._id, r.count]));
   return {
     total,
-    users: roles[ROLES.USER] || 0,
-    providers: roles[ROLES.PROVIDER] || 0,
-    admins: roles[ROLES.ADMIN] || 0,
+    customers: roles[ROLES.CUSTOMER] || 0,
+    owners: roles[ROLES.OWNER] || 0,
     verified,
     blocked,
   };
@@ -41,7 +41,22 @@ export const listUsers = async (query) => {
     User.countDocuments(filter),
   ]);
 
-  return { users, page, limit, total, pages: Math.max(1, Math.ceil(total / limit)) };
+  const activity = await Booking.aggregate([
+    { $match: { customer: { $in: users.map((u) => u._id) }, status: { $ne: "cancelled" } } },
+    {
+      $group: {
+        _id: "$customer",
+        bookings: { $sum: 1 },
+        spent: { $sum: { $cond: [{ $eq: ["$status", "completed"] }, "$total", 0] } },
+      },
+    },
+  ]);
+  const withActivity = users.map((u) => {
+    const row = activity.find((a) => String(a._id) === String(u._id));
+    return { ...u.toJSON(), bookings: row?.bookings || 0, spent: row?.spent || 0 };
+  });
+
+  return { users: withActivity, page, limit, total, pages: Math.max(1, Math.ceil(total / limit)) };
 };
 
 const findOtherUser = async (adminId, userId) => {

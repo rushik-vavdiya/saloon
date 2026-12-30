@@ -28,6 +28,11 @@ const envSchema = z.object({
   // true = print OTP codes in the terminal instead of emailing them (local testing)
   MAIL_LOG_ONLY: z.stringbool().default(false),
 
+  // Appointments follow this clock, wherever the server runs
+  SALON_TIMEZONE: z.string().default("Asia/Kolkata"),
+  // true = fill an empty database with the starter services, staff and content
+  SEED_DEFAULTS: z.stringbool().default(true),
+
   OTP_EXPIRES_MINUTES: z.coerce.number().int().min(1).max(60).default(10),
 });
 

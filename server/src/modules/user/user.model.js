@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     phone: { type: String, required: true, unique: true, trim: true },
     password: { type: String, required: true, select: false },
-    role: { type: String, enum: ROLE_LIST, default: ROLES.USER },
+    role: { type: String, enum: ROLE_LIST, default: ROLES.CUSTOMER },
 
     avatar: {
       url: { type: String, default: "" },
@@ -16,7 +16,7 @@ const userSchema = new mongoose.Schema(
     },
 
     isEmailVerified: { type: Boolean, default: false },
-    isActive: { type: Boolean, default: true }, // false = blocked by an admin
+    isActive: { type: Boolean, default: true }, // false = blocked by the salon owner
     lastLoginAt: Date,
     passwordChangedAt: Date,
   },

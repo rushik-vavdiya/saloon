@@ -25,6 +25,20 @@ export const uploadImage = (buffer, folder = "auth/avatars") =>
     stream.end(buffer);
   });
 
+// Larger, uncropped images for services, staff and the gallery
+export const uploadSiteImage = (buffer) =>
+  new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: "salon",
+        resource_type: "image",
+        transformation: [{ width: 1600, height: 1600, crop: "limit", quality: "auto" }],
+      },
+      (error, result) => (error ? reject(error) : resolve(result.secure_url))
+    );
+    stream.end(buffer);
+  });
+
 export const deleteImage = async (publicId) => {
   if (!publicId) return;
   try {

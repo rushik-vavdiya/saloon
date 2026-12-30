@@ -1,0 +1,636 @@
+{
+  "services": [
+    {
+      "slug": "haircut",
+      "name": "Fashion Haircut",
+      "category": "Hair",
+      "audience": "both",
+      "short": "A cut shaped for face, texture and the way you dress now.",
+      "description": "A consultation-led cut. We look at growth, density and daily styling, then shape a fashion finish that still works two weeks later.",
+      "price": 899,
+      "duration": 45,
+      "image": "/images/w-cut.jpg",
+      "menImage": "/images/m-cut.jpg",
+      "includes": [
+        "Consultation",
+        "Wash and cut",
+        "Finish and style notes"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "mens-fade",
+      "name": "Skin Fade",
+      "category": "Grooming",
+      "audience": "men",
+      "short": "A clean fade with texture left on top.",
+      "description": "A men’s fade planned around head shape and how short you want the sides. The blend stays even, and the top is finished for everyday wear.",
+      "price": 699,
+      "duration": 40,
+      "image": "/images/m-fade.jpg",
+      "includes": [
+        "Shape consult",
+        "Fade and blend",
+        "Finish"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "hair-styling",
+      "name": "Hair Styling",
+      "category": "Hair",
+      "audience": "women",
+      "short": "Blow-dry, waves or a fashion set for day and night.",
+      "description": "Styling for shoots, dinners and everyday polish. Heat is used with care, and the finish is chosen to hold without looking stiff.",
+      "price": 1499,
+      "duration": 60,
+      "image": "/images/w-style.jpg",
+      "includes": [
+        "Prep and protection",
+        "Blow-dry or set",
+        "Hold and finish"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "hair-colouring",
+      "name": "Fashion Colour",
+      "category": "Colour",
+      "audience": "both",
+      "short": "Lived-in colour, gloss or a bolder fashion shade.",
+      "description": "Colour planned around your starting shade, skin tone and maintenance. We patch-test when needed and finish with a gloss so the result looks current.",
+      "price": 3499,
+      "duration": 120,
+      "image": "/images/w-colour.jpg",
+      "menImage": "/images/m-colour.jpg",
+      "includes": [
+        "Colour consult",
+        "Application",
+        "Gloss and aftercare"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "beard-grooming",
+      "name": "Beard Grooming",
+      "category": "Grooming",
+      "audience": "men",
+      "short": "Shape, line and condition the beard without harsh edges.",
+      "description": "Trim, cheek and neck lines, and a finish that keeps the shape for days. Hot towel on request.",
+      "price": 599,
+      "duration": 30,
+      "image": "/images/m-beard.jpg",
+      "includes": [
+        "Shape and line",
+        "Hot towel",
+        "Oil finish"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "hair-spa",
+      "name": "Hair Spa",
+      "category": "Hair",
+      "audience": "both",
+      "short": "A restorative ritual for dry, dull or stressed hair.",
+      "description": "Steam, massage and a targeted mask to bring softness back. Useful after colour, weather change or frequent heat styling.",
+      "price": 1999,
+      "duration": 75,
+      "image": "/images/w-spa.jpg",
+      "menImage": "/images/m-spa.jpg",
+      "includes": [
+        "Scalp massage",
+        "Mask and steam",
+        "Blow-dry"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "facial",
+      "name": "Skin Ritual",
+      "category": "Skin",
+      "audience": "both",
+      "short": "Cleanse, treat and calm the skin for a fresh finish.",
+      "description": "A facial chosen after a short skin read. We focus on barrier comfort, even tone and a finish that looks like skin.",
+      "price": 2499,
+      "duration": 60,
+      "image": "/images/w-facial.jpg",
+      "menImage": "/images/m-facial.jpg",
+      "includes": [
+        "Skin analysis",
+        "Cleanse and treat",
+        "Mask and SPF"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "bridal-makeup",
+      "name": "Bridal Makeup",
+      "category": "Bridal",
+      "audience": "women",
+      "short": "Soft, camera-ready bridal makeup with a trial before the day.",
+      "description": "A full bridal look covering skin, eyes and hair direction. Trials are recommended so the wedding-day face feels familiar.",
+      "price": 12999,
+      "duration": 180,
+      "image": "/images/w-bridal.jpg",
+      "includes": [
+        "Trial option",
+        "Makeup and draping notes",
+        "Touch-up kit advice"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "mens-grooming-ritual",
+      "name": "Grooming Ritual",
+      "category": "Grooming",
+      "audience": "men",
+      "short": "Cut, beard and skin finish in one visit.",
+      "description": "A men’s package for a full reset: fade or cut, beard shape and a short skin finish. Timing is confirmed at consult.",
+      "price": 1799,
+      "duration": 80,
+      "image": "/images/m-ritual.jpg",
+      "includes": [
+        "Cut or fade",
+        "Beard shape",
+        "Skin finish"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "texture-perm",
+      "name": "Texture & Perm",
+      "category": "Hair",
+      "audience": "men",
+      "short": "Soft waves or defined curls for extra volume.",
+      "description": "A modern texture service that adds movement and volume. We check hair condition first and finish with a cut that suits the new shape.",
+      "price": 4499,
+      "duration": 120,
+      "image": "/images/m-perm.jpg",
+      "includes": [
+        "Hair check",
+        "Texture or perm",
+        "Cut and finish"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "keratin-smoothening",
+      "name": "Keratin Smoothening",
+      "category": "Hair",
+      "audience": "women",
+      "short": "Frizz control with movement left in the hair.",
+      "description": "A smoothing service for humid weather and unruly texture. The result stays natural so the hair still moves.",
+      "price": 6999,
+      "duration": 180,
+      "image": "/images/w-keratin.jpg",
+      "includes": [
+        "Strand test",
+        "Smoothening",
+        "Home-care notes"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "party-makeup",
+      "name": "Party Makeup",
+      "category": "Makeup",
+      "audience": "women",
+      "short": "Occasion makeup that photographs cleanly and lasts the evening.",
+      "description": "Makeup for dinners, receptions and nights out. Skin stays like skin, and the look is built around your outfit and lighting.",
+      "price": 3999,
+      "duration": 75,
+      "image": "/images/w-makeup.jpg",
+      "includes": [
+        "Skin prep",
+        "Makeup",
+        "Setting"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "hair-treatments",
+      "name": "Hair Treatments",
+      "category": "Hair",
+      "audience": "both",
+      "short": "Bond repair and smoothing for stronger, calmer hair.",
+      "description": "Treatment plans for frizz, breakage or chemical stress. We explain what the service will and will not do, then work in stages.",
+      "price": 2999,
+      "duration": 90,
+      "image": "/images/w-treat.jpg",
+      "menImage": "/images/m-treat.jpg",
+      "includes": [
+        "Hair check",
+        "Treatment application",
+        "Aftercare plan"
+      ],
+      "popular": true
+    },
+    {
+      "slug": "groom-package",
+      "name": "Groom Package",
+      "category": "Grooming",
+      "audience": "men",
+      "short": "Cut, beard and skin prep for the wedding day.",
+      "description": "A planned grooming schedule for grooms, covering the cut, beard shape, a facial and final styling before the event.",
+      "price": 5999,
+      "duration": 150,
+      "image": "/images/m-groom.jpg",
+      "includes": [
+        "Cut and beard",
+        "Facial",
+        "Event styling"
+      ],
+      "popular": false
+    }
+  ],
+  "staff": [
+    {
+      "name": "Ananya Mehra",
+      "role": "Founder & Creative Director",
+      "specialisation": "Fashion cuts, colour and studio direction",
+      "experience": "14 years",
+      "intro": "Leads consultations and trains the floor on a slower, more precise way of working.",
+      "audience": "both",
+      "image": "/images/staff-1.jpg",
+      "services": [
+        "haircut",
+        "hair-styling",
+        "hair-spa",
+        "hair-treatments",
+        "keratin-smoothening",
+        "texture-perm",
+        "hair-colouring"
+      ]
+    },
+    {
+      "name": "Rohan Kapoor",
+      "role": "Senior Hair Stylist",
+      "specialisation": "Precision cuts and texture",
+      "experience": "11 years",
+      "intro": "Known for cuts that grow out cleanly and still look considered two weeks later.",
+      "audience": "both",
+      "image": "/images/staff-2.jpg",
+      "services": [
+        "haircut",
+        "hair-styling",
+        "hair-spa",
+        "hair-treatments",
+        "keratin-smoothening",
+        "texture-perm",
+        "mens-fade",
+        "beard-grooming",
+        "mens-grooming-ritual",
+        "groom-package"
+      ]
+    },
+    {
+      "name": "Meera Shah",
+      "role": "Colour Specialist",
+      "specialisation": "Balayage, gloss and correction",
+      "experience": "9 years",
+      "intro": "Plans colour around undertone and maintenance, with a finish that stays glossy.",
+      "audience": "both",
+      "image": "/images/staff-3.jpg",
+      "services": [
+        "hair-colouring",
+        "hair-spa",
+        "hair-treatments",
+        "keratin-smoothening",
+        "hair-styling",
+        "texture-perm"
+      ]
+    },
+    {
+      "name": "Kabir Malhotra",
+      "role": "Grooming Lead",
+      "specialisation": "Men’s cuts and beard design",
+      "experience": "8 years",
+      "intro": "Quiet, exact grooming for men who want shape without a hard, over-lined look.",
+      "audience": "men",
+      "image": "/images/staff-4.jpg",
+      "services": [
+        "haircut",
+        "mens-fade",
+        "beard-grooming",
+        "mens-grooming-ritual",
+        "groom-package",
+        "texture-perm",
+        "hair-spa",
+        "facial"
+      ]
+    },
+    {
+      "name": "Nisha Verma",
+      "role": "Skin Therapist",
+      "specialisation": "Facials and skin care",
+      "experience": "7 years",
+      "intro": "Treats skin gently and builds a routine that fits everyday life.",
+      "audience": "both",
+      "image": "/images/staff-5.jpg",
+      "services": [
+        "facial",
+        "party-makeup",
+        "hair-spa"
+      ]
+    },
+    {
+      "name": "Diya Sen",
+      "role": "Bridal Artist",
+      "specialisation": "Bridal hair and makeup",
+      "experience": "10 years",
+      "intro": "Guides wedding parties from trial to the day, with timing that stays calm.",
+      "audience": "women",
+      "image": "/images/staff-6.jpg",
+      "services": [
+        "bridal-makeup",
+        "party-makeup",
+        "hair-styling",
+        "facial"
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "title": "First visit welcome",
+      "label": "New guests",
+      "audience": "both",
+      "detail": "20% off your first haircut or skin ritual. One offer per guest, valid on weekdays.",
+      "priceNote": "Save 20%",
+      "image": "/images/salon.jpg",
+      "menImage": "/images/barbershop.jpg",
+      "cta": "Claim this visit",
+      "discountType": "percent",
+      "discountValue": 20,
+      "services": [
+        "haircut",
+        "mens-fade",
+        "facial"
+      ],
+      "validDays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "firstVisitOnly": true
+    },
+    {
+      "title": "Women’s fashion edit",
+      "label": "Women",
+      "audience": "women",
+      "detail": "Save ₹500 on Fashion Colour. A fashion reset for colour and shine.",
+      "priceNote": "Save ₹500",
+      "image": "/images/w-look2.jpg",
+      "cta": "Book the edit",
+      "discountType": "flat",
+      "discountValue": 500,
+      "services": [
+        "hair-colouring"
+      ]
+    },
+    {
+      "title": "Men’s fade ritual",
+      "label": "Men",
+      "audience": "men",
+      "detail": "Cut, beard line and skin finish for ₹1,199. Built for a clean weekly look.",
+      "priceNote": "₹1,199",
+      "image": "/images/m-cut.jpg",
+      "cta": "Book the ritual",
+      "discountType": "flat",
+      "discountValue": 600,
+      "services": [
+        "mens-grooming-ritual"
+      ]
+    },
+    {
+      "title": "Midweek hair spa",
+      "label": "Hair care",
+      "audience": "both",
+      "detail": "Scalp massage, mask and steam with a complimentary blow-dry, Tuesday to Thursday.",
+      "priceNote": "₹1,599",
+      "image": "/images/w-spa.jpg",
+      "menImage": "/images/m-spa.jpg",
+      "cta": "Book hair spa",
+      "discountType": "flat",
+      "discountValue": 400,
+      "services": [
+        "hair-spa"
+      ],
+      "validDays": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Wedding season suite",
+      "label": "Bridal",
+      "audience": "women",
+      "detail": "Trial, wedding-day makeup and hair direction. Family add-ons quoted after consult.",
+      "priceNote": "From ₹24,999",
+      "image": "/images/w-bridal-2.jpg",
+      "cta": "Enquire for bridal",
+      "services": [
+        "bridal-makeup"
+      ]
+    },
+    {
+      "title": "Groom season package",
+      "label": "Groom",
+      "audience": "men",
+      "detail": "Cut, beard shape, facial and event styling planned around the wedding week.",
+      "priceNote": "From ₹5,999",
+      "image": "/images/m-groom.jpg",
+      "cta": "Enquire for groom",
+      "services": [
+        "groom-package"
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "category": "Fashion",
+      "audience": "women",
+      "alt": "Glossy straight layers",
+      "image": "/images/w-look1.jpg"
+    },
+    {
+      "category": "Haircuts",
+      "audience": "men",
+      "alt": "Textured crop with a taper",
+      "image": "/images/m-look1.jpg"
+    },
+    {
+      "category": "Colour",
+      "audience": "women",
+      "alt": "Soft balayage waves",
+      "image": "/images/w-colour.jpg"
+    },
+    {
+      "category": "Fashion",
+      "audience": "men",
+      "alt": "Editorial textured styling",
+      "image": "/images/m-look4.jpg"
+    },
+    {
+      "category": "Haircuts",
+      "audience": "women",
+      "alt": "Chin-length bob",
+      "image": "/images/w-look5.jpg"
+    },
+    {
+      "category": "Fashion",
+      "audience": "men",
+      "alt": "Natural curls with volume",
+      "image": "/images/m-look2.jpg"
+    },
+    {
+      "category": "Fashion",
+      "audience": "women",
+      "alt": "Fringe and long layers",
+      "image": "/images/w-look3.jpg"
+    },
+    {
+      "category": "Haircuts",
+      "audience": "men",
+      "alt": "Clean skin fade",
+      "image": "/images/m-look6.jpg"
+    },
+    {
+      "category": "Colour",
+      "audience": "women",
+      "alt": "Highlights in progress",
+      "image": "/images/w-colour2.jpg"
+    },
+    {
+      "category": "Grooming",
+      "audience": "men",
+      "alt": "Beard shaping",
+      "image": "/images/m-beard.jpg"
+    },
+    {
+      "category": "Haircuts",
+      "audience": "women",
+      "alt": "Precision trim",
+      "image": "/images/w-cut.jpg"
+    },
+    {
+      "category": "Colour",
+      "audience": "men",
+      "alt": "Copper fashion colour",
+      "image": "/images/m-colour.jpg"
+    },
+    {
+      "category": "Skin",
+      "audience": "women",
+      "alt": "Relaxing facial",
+      "image": "/images/w-facial.jpg"
+    },
+    {
+      "category": "Fashion",
+      "audience": "men",
+      "alt": "Tousled curly finish",
+      "image": "/images/m-look3.jpg"
+    },
+    {
+      "category": "Fashion",
+      "audience": "women",
+      "alt": "Voluminous blow-dry",
+      "image": "/images/w-look4.jpg"
+    },
+    {
+      "category": "Skin",
+      "audience": "men",
+      "alt": "Men’s facial treatment",
+      "image": "/images/m-facial.jpg"
+    },
+    {
+      "category": "Haircuts",
+      "audience": "women",
+      "alt": "Sleek keratin finish",
+      "image": "/images/w-keratin.jpg"
+    },
+    {
+      "category": "Grooming",
+      "audience": "men",
+      "alt": "Groom styling",
+      "image": "/images/m-groom.jpg"
+    },
+    {
+      "category": "Studio",
+      "audience": "both",
+      "alt": "The styling floor",
+      "image": "/images/salon-2.jpg"
+    },
+    {
+      "category": "Studio",
+      "audience": "both",
+      "alt": "Styling tools",
+      "image": "/images/tools.jpg"
+    },
+    {
+      "category": "Colour",
+      "audience": "both",
+      "alt": "Colour mixing station",
+      "image": "/images/colour-tools.jpg"
+    },
+    {
+      "category": "Haircuts",
+      "audience": "men",
+      "alt": "Detail work at the chair",
+      "image": "/images/m-look5.jpg"
+    },
+    {
+      "category": "Grooming",
+      "audience": "men",
+      "alt": "Finishing the style",
+      "image": "/images/m-style.jpg"
+    },
+    {
+      "category": "Studio",
+      "audience": "men",
+      "alt": "The grooming room",
+      "image": "/images/barbershop-2.jpg"
+    }
+  ],
+  "reviews": [
+    {
+      "audience": "women",
+      "name": "Riya Kapoor",
+      "rating": 5,
+      "review": "The consultation was unhurried. My cut still sits well after three weeks, which never used to happen."
+    },
+    {
+      "audience": "men",
+      "name": "Arjun Desai",
+      "rating": 5,
+      "review": "Kabir understood I wanted a clean beard without sharp Instagram lines. It looks like me, only tidier."
+    },
+    {
+      "audience": "women",
+      "name": "Sana Qureshi",
+      "rating": 5,
+      "review": "Meera corrected a home colour disaster without making the hair feel fried. I booked the gloss again."
+    },
+    {
+      "audience": "men",
+      "name": "Ayaan Khan",
+      "rating": 5,
+      "review": "Asked for a textured crop with a low taper and got exactly that. It still looks fresh with barely any styling."
+    },
+    {
+      "audience": "women",
+      "name": "Pooja Shah",
+      "rating": 5,
+      "review": "Bridal trial felt like a rehearsal, not a sales pitch. On the day, the look lasted through the pheras."
+    },
+    {
+      "audience": "men",
+      "name": "Vikram Rao",
+      "rating": 5,
+      "review": "Easy to book, on time, and the haircut is the first one I have kept without immediately wanting a redo."
+    }
+  ]
+}

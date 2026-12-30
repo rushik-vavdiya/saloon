@@ -21,7 +21,8 @@ export const errorHandler = (err, req, res, next) => {
     errors = err.errors;
   } else if (err.name === "MulterError") {
     statusCode = 400;
-    message = err.code === "LIMIT_FILE_SIZE" ? "Image must be smaller than 2 MB" : err.message;
+    const max = err.field === "image" ? 5 : 2;
+    message = err.code === "LIMIT_FILE_SIZE" ? `Image must be smaller than ${max} MB` : err.message;
   } else if (err.code === 11000) {
     // Unique index hit, e.g. two sign-ups with the same email at once
     const field = Object.keys(err.keyValue || {})[0] || "value";

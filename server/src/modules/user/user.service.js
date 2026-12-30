@@ -3,6 +3,7 @@ import { uploadImage, deleteImage } from "../../config/cloudinary.js";
 import { Session } from "../auth/session.model.js";
 import { Otp } from "../auth/otp.model.js";
 import { User } from "./user.model.js";
+import { Booking, ACTIVE_STATUSES } from "../booking/booking.model.js";
 import { ROLES } from "../../config/roles.js";
 
 export const updateProfile = async (user, data) => {
@@ -46,9 +47,15 @@ export const deleteAccount = async (userId, password) => {
       errors: [{ field: "password", message: "Password is wrong" }],
     });
   }
-  if (user.role === ROLES.ADMIN) {
-    throw new ApiError(400, "An admin account cannot delete itself");
+  if (user.role === ROLES.OWNER) {
+    throw new ApiError(400, "A salon owner account cannot delete itself");
   }
+
+  // Free up the customer's upcoming slots
+  await Booking.updateMany(
+    { customer: user._id, status: { $in: ACTIVE_STATUSES } },
+    { status: "cancelled", cancelledBy: "customer", cancelReason: "Account deleted" }
+  );
 
   await deleteImage(user.avatar?.publicId);
   await Promise.all([Session.deleteMany({ user: user._id }), Otp.deleteMany({ user: user._id })]);

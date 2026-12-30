@@ -479,7 +479,7 @@ function DevicesSection() {
 function AccountSection() {
   const { user } = useAuth();
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const isAdmin = user.role === ROLES.ADMIN;
+  const isOwner = user.role === ROLES.OWNER;
 
   return (
     <div className="space-y-6">
@@ -503,12 +503,12 @@ function AccountSection() {
         tone="danger"
         title="Delete account"
         description={
-          isAdmin
-            ? "Admin accounts can't be deleted from here. Ask another admin to change your role first."
+          isOwner
+            ? "Salon owner accounts can't be deleted from here. Ask another salon owner to change your role first."
             : "Permanently removes your profile, photo and every session. This can't be undone."
         }
         footer={
-          !isAdmin && (
+          !isOwner && (
             <>
               <p className="text-xs text-red-800/80">You'll be asked for your password.</p>
               <Button variant="danger" size="sm" onClick={() => setConfirmOpen(true)}>
@@ -547,7 +547,7 @@ function DeleteDialog({ onClose }) {
   };
 
   return (
-    <Modal open onClose={onClose} labelledBy="delete-title">
+    <Modal open dark={!window.location.pathname.startsWith("/admin")} onClose={onClose} labelledBy="delete-title">
       <h2 id="delete-title" className="pr-6 font-display text-[30px] leading-tight text-stone-900">
         Delete your account?
       </h2>

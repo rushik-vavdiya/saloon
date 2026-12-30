@@ -142,7 +142,7 @@ import { validate } from "../../middlewares/validate.middleware.js";
 import { protect } from "../../middlewares/auth.middleware.js";
 // Need a role? import { allowRoles } from "../../middlewares/auth.middleware.js";
 //              import { ROLES } from "../../config/roles.js";
-//              router.use(protect, allowRoles(ROLES.PROVIDER, ROLES.ADMIN));
+//              router.use(protect, allowRoles(ROLES.OWNER));
 
 const router = Router();
 

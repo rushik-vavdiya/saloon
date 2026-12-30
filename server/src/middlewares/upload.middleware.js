@@ -15,3 +15,13 @@ const upload = multer({
 
 // Optional single image in the "avatar" field
 export const uploadAvatar = upload.single("avatar");
+
+// Images uploaded from the admin panel
+export const uploadSiteFile = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (IMAGE_TYPES.includes(file.mimetype)) return cb(null, true);
+    cb(new ApiError(400, "Image must be JPG, PNG or WEBP"));
+  },
+}).single("image");

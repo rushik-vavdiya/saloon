@@ -6,12 +6,12 @@ import AvatarPicker from "../AvatarPicker.jsx";
 import PasswordStrength from "../PasswordStrength.jsx";
 import AuthHeader, { SwitchLine } from "./AuthHeader.jsx";
 import { registerUser } from "../../api/auth.api.js";
-import { ROLES, ROLE_INFO, SIGNUP_ROLES } from "../../config/roles.js";
+import { ROLES } from "../../config/roles.js";
 import { getErrorMessage, getFieldErrors } from "../../utils/errors.js";
 import { isEmail, isPhone, passwordError } from "../../utils/validate.js";
 
 const emptyForm = {
-  role: ROLES.USER,
+  role: ROLES.CUSTOMER,
   name: "",
   email: "",
   phone: "",
@@ -73,32 +73,6 @@ export default function RegisterForm({ titleId, go }) {
       <AuthHeader id={titleId} title="Create an account" subtitle="It takes about a minute." />
 
       <form onSubmit={submit} className="space-y-4" noValidate>
-        {/* Account type: a quiet segmented control */}
-        <fieldset>
-          <legend className="mb-1.5 text-[13px] font-medium text-stone-700">I'm signing up</legend>
-          <div className="grid grid-cols-2 rounded-lg bg-stone-100 p-1">
-            {SIGNUP_ROLES.map((value) => {
-              const active = form.role === value;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => set("role", value)}
-                  aria-pressed={active}
-                  className={`rounded-md px-3 py-2 text-left transition ${
-                    active ? "bg-white shadow-sm ring-1 ring-stone-900/5" : "hover:bg-stone-50/60"
-                  }`}
-                >
-                  <span className={`block text-sm font-medium ${active ? "text-stone-900" : "text-stone-600"}`}>
-                    As a {ROLE_INFO[value].label.toLowerCase()}
-                  </span>
-                  <span className="block text-xs text-stone-500">{ROLE_INFO[value].signupText}</span>
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-
         <AvatarPicker file={avatar} onChange={setAvatar} />
 
         <Input

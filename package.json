@@ -6,6 +6,7 @@
     "server": "npm --prefix server run dev",
     "client": "npm --prefix client run dev",
     "build": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed",
     "create-admin": "npm --prefix server run create-admin --",
     "new-module": "node server/scripts/new-module.js",
     "new-page": "node client/scripts/new-page.js",

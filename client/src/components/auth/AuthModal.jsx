@@ -32,7 +32,7 @@ export default function AuthModal() {
   const current = view === "reset" && !authState.email ? "forgot" : view;
 
   return (
-    <Modal open onClose={closeAuth} labelledBy={titleId} width={current === "register" ? "max-w-[480px]" : "max-w-[420px]"}>
+    <Modal open dark onClose={closeAuth} labelledBy={titleId} width={current === "register" ? "max-w-[480px]" : "max-w-[420px]"}>
       {current === "login" && <LoginForm {...props} />}
       {current === "register" && <RegisterForm {...props} />}
       {current === "verify" && <VerifyEmailForm {...props} codeSent={authState.codeSent} />}

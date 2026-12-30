@@ -20,10 +20,19 @@ export const otpLimiter = rateLimit({
   message: limitMessage("Too many requests. Please try again later."),
 });
 
-// Whole API: a high safety limit
+// Public contact form
+export const enquiryLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: limitMessage("Too many messages. Please try again later."),
+});
+
+// Whole API: a high safety limit (the admin panel makes several calls per page)
 export const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 500,
+  limit: 2000,
   standardHeaders: "draft-8",
   legacyHeaders: false,
   message: limitMessage("Too many requests. Please slow down."),

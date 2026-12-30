@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 // Accessible popup: Escape / backdrop click closes, focus stays inside, page does not scroll.
-export default function Modal({ open, onClose, labelledBy, children, width = "max-w-[420px]" }) {
+export default function Modal({ open, onClose, labelledBy, children, width = "max-w-[420px]", dark = false }) {
   const panelRef = useRef(null);
   // Latest onClose without re-running the effect (that would move focus while typing)
   const onCloseRef = useRef(onClose);
@@ -51,14 +51,14 @@ export default function Modal({ open, onClose, labelledBy, children, width = "ma
 
   return createPortal(
     <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="fixed inset-0 animate-fade-in bg-stone-950/40 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="fixed inset-0 animate-fade-in bg-black/60 backdrop-blur-[2px]" onClick={onClose} />
       <div className="relative flex min-h-full items-end justify-center p-0 sm:items-center sm:p-6">
         <div
           ref={panelRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby={labelledBy}
-          className={`relative w-full ${width} animate-pop-in rounded-t-2xl bg-white px-6 pt-7 pb-6 shadow-[0_24px_60px_-20px_rgba(28,25,23,0.35)]
+          className={`relative w-full ${width} ${dark ? "dark-surface" : ""} animate-pop-in rounded-t-2xl bg-white px-6 pt-7 pb-6 shadow-[0_24px_60px_-20px_rgba(28,25,23,0.35)]
             ring-1 ring-stone-900/5 sm:rounded-xl sm:px-8 sm:pt-9 sm:pb-8`}
         >
           <button

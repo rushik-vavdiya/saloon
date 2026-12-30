@@ -4,8 +4,8 @@
 steps for a new project are in [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
 
 Sign up, email verification, login, auto token refresh, forgot / reset password
-and three roles: **user**, **provider** and **admin**.
-The role names are set in one file, so you can reuse this in any project (see *Change a role name*).
+and two roles: **customer** and **salon owner**.
+The salon owner is the admin of the salon. Role names live in one file on each side (see *Change a role name*).
 
 Built with MongoDB, Express, React (Vite) and Tailwind CSS.
 
@@ -21,15 +21,41 @@ npm run client          # site -> http://localhost:5180
 
 Open **http://localhost:5180**.
 
-### Make the first admin
+### Make the first salon owner
 
-Admins cannot sign up from the website. Create one from the terminal:
+Salon owners cannot sign up from the website. Create one from the terminal:
 
 ```powershell
 npm run create-admin -- "Your Name" you@example.com +919876543210 "StrongPass123"
 ```
 
-If the email already belongs to an account, that account becomes an admin.
+If the email already belongs to an account, that account becomes a salon owner.
+
+## Salon booking and admin panel
+
+The salon owner manages everything at **/admin**. Customers log in to book at
+`/book-appointment` and manage visits at `/my-bookings`.
+
+On first start the server fills an empty database with starter services, staff, offers,
+gallery photos and reviews (`server/src/seed/`). Set `SEED_DEFAULTS=false` to skip this.
+
+| Method | URL (`/api/v1`) | Who |
+| --- | --- | --- |
+| GET | `/catalog` · `/settings` · `/services` · `/staff` · `/offers` · `/gallery` · `/reviews` | public |
+| POST | `/enquiries` | public |
+| GET | `/bookings/availability?serviceIds=a,b&date=&staffId=` | public |
+| POST / GET | `/bookings` · `/bookings/mine` | logged in |
+| PATCH | `/bookings/:id/cancel` · `/bookings/:id/reschedule` | logged in |
+| POST | `/bookings/:id/review` | logged in |
+| GET | `/admin/dashboard` · `/admin/bookings/day?date=` | salon owner |
+| CRUD | `/admin/bookings` · `services` · `staff` · `offers` · `gallery` · `reviews` · `enquiries` | salon owner |
+| PUT | `/admin/staff/:id/schedule` | salon owner |
+| GET / PATCH | `/admin/settings` | salon owner |
+| POST | `/admin/upload` (multipart `image`, up to 5 MB) | salon owner |
+
+Admin pages are in `client/src/pages/admin/`, shared pieces in `client/src/components/admin/`,
+the layout in `client/src/layouts/AdminLayout.jsx` and the sidebar in `client/src/config/adminNav.js`.
+Appointment times use `SALON_TIMEZONE` (default `Asia/Kolkata`).
 
 ## Folder structure
 
@@ -46,7 +72,7 @@ The roles are written in **two files only**. Keep their values the same:
 
 | File | What to change |
 | --- | --- |
-| `server/src/config/roles.js` | `PROVIDER: "provider"` → e.g. `PROVIDER: "seller"` |
+| `server/src/config/roles.js` | `OWNER: "salon_owner"` |
 | `client/src/config/roles.js` | the same value, plus the label, sign-up text and badge in `ROLE_INFO` |
 
 Every model, validation, route, badge, menu and admin filter reads from these files,
@@ -55,7 +81,7 @@ so nothing else needs editing.
 If the database already has users with the old name, move them to the new one:
 
 ```powershell
-npm --prefix server run rename-role -- provider seller
+npm --prefix server run rename-role -- salon_owner owner
 ```
 
 Do not use find-and-replace across the project for this: words like `AuthProvider`
@@ -79,16 +105,16 @@ On page reload the client calls `/auth/refresh` once, so users stay logged in.
 
 | Feature | Details |
 | --- | --- |
-| Sign up | Name, email, phone, password, optional profile photo, role (user / provider) |
+| Sign up | Name, email, phone, password, optional profile photo. New accounts are customers |
 | Email verification | 6-digit code by email, 10 minutes, 5 tries, 60 s between resends |
 | Login | In a popup. Unverified users get a new code and see the verify step |
 | Forgot / reset password | Code by email, then a new password. Logs out every device |
 | Change password | Needs the current password. Logs out other devices |
-| Profile | The only logged-in page: photo (Cloudinary), name, phone, password, devices, account |
+| Profile | Photo (Cloudinary), name, phone, password, devices, account |
 | Devices | List logged-in devices, log out one or all |
 | Delete account | Confirm popup: password + typing DELETE |
-| Roles | Every role lands on /profile; admins also get /admin (Users) |
-| Admin | Stats, search / filter users, change role, block / unblock |
+| Roles | Customers land on /profile; salon owners land on the /admin panel |
+| Salon owner | Stats, search / filter users, change role, block / unblock |
 
 ## Security
 
@@ -115,8 +141,8 @@ On page reload the client calls `/auth/refresh` once, so users stay logged in.
 | GET / DELETE | `/auth/sessions` · `/auth/sessions/:id` | logged in |
 | PATCH / DELETE | `/users/me` | logged in |
 | PUT / DELETE | `/users/me/avatar` | logged in |
-| GET | `/admin/stats` · `/admin/users?search=&role=&status=&page=` | admin |
-| PATCH | `/admin/users/:id/role` · `/admin/users/:id/status` | admin |
+| GET | `/admin/stats` · `/admin/users?search=&role=&status=&page=` | salon owner |
+| PATCH | `/admin/users/:id/role` · `/admin/users/:id/status` | salon owner |
 
 Errors always look like `{ success: false, message, code?, errors?: [{ field, message }] }`.
 

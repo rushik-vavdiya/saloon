@@ -39,7 +39,7 @@ export const protect = async (req, res, next) => {
   }
 };
 
-// Use after protect: allowRoles(ROLES.ADMIN) or allowRoles(ROLES.PROVIDER, ROLES.ADMIN)
+// Use after protect: allowRoles(ROLES.OWNER) or allowRoles(ROLES.CUSTOMER, ROLES.OWNER)
 // (ROLES comes from config/roles.js)
 export const allowRoles =
   (...roles) =>

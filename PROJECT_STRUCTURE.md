@@ -20,7 +20,7 @@ server/
 ├── .env / .env.example      Settings (database, secrets, email, Cloudinary)
 ├── scripts/
 │   ├── new-module.js        npm run new-module -- <name>   → new API feature
-│   ├── create-admin.js      npm run create-admin -- ...    → first admin
+│   ├── create-admin.js      npm run create-admin -- ...    → first salon owner
 │   └── rename-role.js       npm run rename-role -- old new → move users to a new role name
 └── src/
     ├── server.js            Starts the app (database, then listen)
@@ -124,7 +124,7 @@ buttons in `components/Button.jsx`.
 | A React hook | `client/src/hooks/` | `useDebounce.js` |
 | A helper function | `client/src/utils/` or `server/src/utils/` | `formatPrice.js` |
 | A setting | `server/.env` + `server/src/config/env.js` | `STRIPE_KEY` |
-| A role | `config/roles.js` on **both** sides | `PROVIDER: "seller"` |
+| A role | `config/roles.js` on **both** sides | `OWNER: "salon_owner"` |
 
 ## Rules
 
@@ -158,7 +158,7 @@ buttons in `components/Button.jsx`.
 3. **Client settings**: in `shop/client/.env` set `VITE_APP_NAME`, `CLIENT_PORT` and `API_URL`
    (`API_URL` must point to the server `PORT`; `FRONTEND_URL` must match `CLIENT_PORT`).
 
-4. **Roles**: change `PROVIDER` (value and label) in both `config/roles.js` files, if needed.
+4. **Roles**: this salon app uses `customer` and `salon_owner` in both `config/roles.js` files.
 
 5. **Install and run**:
 
@@ -189,5 +189,5 @@ buttons in `components/Button.jsx`.
 | `npm run build` | Builds the site into `client/dist` |
 | `npm run new-module -- <name>` | New server feature (CRUD) + registers `/api/v1/<names>` |
 | `npm run new-page -- <name>` | New page + API file + route + menu link |
-| `npm run create-admin -- "Name" email phone password` | Makes an admin |
+| `npm run create-admin -- "Name" email phone password` | Makes a salon owner |
 | `npm run rename-role -- <old> <new>` | Renames a role for saved users |

@@ -32,8 +32,8 @@ export const registerSchema = z.object({
   email: emailField,
   phone: phoneField,
   password: passwordField,
-  // Admins are never created from the sign-up form (see scripts/create-admin.js)
-  role: z.enum(SIGNUP_ROLES).default(ROLES.USER),
+  // Salon owners are never created from the sign-up form (see scripts/create-admin.js)
+  role: z.enum(SIGNUP_ROLES).default(ROLES.CUSTOMER),
 });
 
 export const loginSchema = z.object({

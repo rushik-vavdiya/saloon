@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { env } from "./env.js";
+import { brand } from "../utils/brand.js";
 
 const transporter = nodemailer.createTransport({
   host: env.MAIL_HOST,
@@ -14,7 +15,7 @@ export const sendMail = async ({ to, subject, html, text }) => {
     return;
   }
   await transporter.sendMail({
-    from: `"${env.MAIL_FROM_NAME}" <${env.MAIL_FROM_EMAIL}>`,
+    from: { name: brand.name, address: env.MAIL_FROM_EMAIL },
     to,
     subject,
     html,

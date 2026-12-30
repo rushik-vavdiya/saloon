@@ -1,4 +1,5 @@
 import { env } from "../../config/env.js";
+import { brand } from "../../utils/brand.js";
 
 const escapeHtml = (text) =>
   String(text).replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
@@ -14,7 +15,7 @@ const layout = (title, intro, code, minutes) => `
     </div>
     <p style="color:#71717a;font-size:13px">This code expires in ${minutes} minutes.
       If you did not ask for it, you can ignore this email.</p>
-    <p style="color:#a1a1aa;font-size:12px;margin-top:24px">— ${env.MAIL_FROM_NAME}</p>
+    <p style="color:#a1a1aa;font-size:12px;margin-top:24px">— ${escapeHtml(brand.name)}</p>
   </div>
 </div>`;
 
